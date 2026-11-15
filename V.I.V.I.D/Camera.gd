@@ -9,7 +9,7 @@ extends Camera3D
 # Yumuşak takip hızı (Inspector'dan kolayca değiştirebilirsin):
 @export var smooth_speed: float = 5.0
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if player != null:
 		# 1. Karakterin X konumunu al ama duvar sınırlarının (min_x, max_x) dışına çıkmasını engelle:
 		var hedef_x: float = clamp(player.global_position.x, min_x, max_x)
